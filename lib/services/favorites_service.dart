@@ -1,41 +1,44 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class FavoritesService {
-  static const _favoritesKey = 'favorites';
-  static late SharedPreferences _prefs;
+import '../models/fudo.dart';
 
-  /// main() で一度だけ呼ぶ
-  static Future<void> init() async {
+/// お気に入りを端末内だけに保存する（サーバーには送らない）
+class FavoritesService extends ChangeNotifier {
+  FavoritesService._();
+  static final FavoritesService instance = FavoritesService._();
+
+  static const _key = 'favorites_v2';
+  SharedPreferences? _prefs;
+  final List<Fudo> _items = [];
+
+  List<Fudo> get items => List.unmodifiable(_items);
+  bool contains(int id) => _items.any((f) => f.id == id);
+
+  Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
+    final raw = _prefs!.getStringList(_key) ?? const [];
+    _items
+      ..clear()
+      ..addAll(raw.map((s) {
+        try {
+          return Fudo.fromJson(Map<String, dynamic>.from(jsonDecode(s)));
+        } catch (_) {
+          return null;
+        }
+      }).whereType<Fudo>());
   }
 
-  /// 保存されているお気に入り ID 一覧（int）を取得
-  static List<int> getFavoriteIds() {
-    final stored = _prefs.getStringList(_favoritesKey) ?? [];
-    return stored
-        .map((e) => int.tryParse(e))
-        .where((e) => e != null)
-        .map((e) => e!)
-        .toList();
-  }
-
-  /// 単一IDがお気に入りかどうか
-  static Future<bool> isFavorite(int id) async {
-    final ids = getFavoriteIds();
-    return ids.contains(id);
-  }
-
-  /// お気に入りのオン/オフを切り替え
-  static Future<void> toggleFavorite(int id) async {
-    final stored = _prefs.getStringList(_favoritesKey) ?? [];
-    final idStr = id.toString();
-
-    if (stored.contains(idStr)) {
-      stored.remove(idStr);
+  Future<void> toggle(Fudo f) async {
+    if (contains(f.id)) {
+      _items.removeWhere((e) => e.id == f.id);
     } else {
-      stored.add(idStr);
+      _items.insert(0, f);
     }
-
-    await _prefs.setStringList(_favoritesKey, stored);
+    notifyListeners();
+    await _prefs?.setStringList(
+        _key, _items.map((e) => jsonEncode(e.toJson())).toList());
   }
 }

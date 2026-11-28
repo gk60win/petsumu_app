@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-import 'screens/home_screen.dart';
-import 'services/favorites_service.dart';
 
-void main() async {
+import 'screens/favorites_screen.dart';
+import 'screens/search_screen.dart';
+import 'services/favorites_service.dart';
+import 'theme.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await FavoritesService.init();
+  await FavoritesService.instance.init();
   runApp(const PetsumuApp());
 }
 
@@ -14,24 +17,42 @@ class PetsumuApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'PETSUMU',
+      title: 'ペトスム',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFFF6B9D),
-          secondary: const Color(0xFF4ECDC4),
-          surface: Colors.white,
-        ),
-        fontFamily: 'NotoSansJP',
-        appBarTheme: const AppBarTheme(
-          centerTitle: true,
-          elevation: 0,
-          backgroundColor: Colors.white,
-          foregroundColor: Color(0xFF333333),
-        ),
+      theme: buildTheme(),
+      locale: const Locale('ja'),
+      home: const HomeShell(),
+    );
+  }
+}
+
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key});
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: IndexedStack(
+        index: _index,
+        children: const [SearchScreen(), FavoritesScreen()],
       ),
-      home: const HomeScreen(),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) => setState(() => _index = i),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.search), label: 'さがす'),
+          NavigationDestination(
+              icon: Icon(Icons.favorite_border),
+              selectedIcon: Icon(Icons.favorite),
+              label: 'お気に入り'),
+        ],
+      ),
     );
   }
 }

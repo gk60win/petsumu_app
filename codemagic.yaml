@@ -44,3 +44,40 @@ workflows:
         auth: integration
         submit_to_testflight: true
         submit_to_app_store: false
+
+  # ------------------------------------------------------------------
+  # Android：Google Play 用の署名済み AAB を作る（アップロードは Play Console で手動）
+  # 前提：Codemagic の Code signing identities > Android keystores に
+  #       Play のアップロード鍵を「petsumu_upload_key」という名前で登録しておく
+  # 起動：git tag android-v1.1.0 && git push origin android-v1.1.0
+  # ------------------------------------------------------------------
+  android-release:
+    name: ペトスム Android リリース
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      flutter: stable
+      android_signing:
+        - petsumu_upload_key
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: 'android-v*'
+    scripts:
+      - name: 署名情報を key.properties に書き出す
+        script: |
+          cat > "$CM_BUILD_DIR/android/key.properties" <<PROPS
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyPassword=$CM_KEY_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          storeFile=$CM_KEYSTORE_PATH
+          PROPS
+      - name: 依存関係の取得
+        script: flutter pub get
+      - name: テスト
+        script: flutter test
+      - name: AAB をビルド
+        script: flutter build appbundle --release
+    artifacts:
+      - build/app/outputs/bundle/release/*.aab
+
