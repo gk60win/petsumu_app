@@ -1,4 +1,4 @@
-package com.example.petsumu_app
+package jp.pet_sumu.petsumu_app
 
 import io.flutter.embedding.android.FlutterActivity
 
