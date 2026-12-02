@@ -59,6 +59,11 @@ workflows:
       flutter: stable
       android_signing:
         - petsumu_upload_key
+      vars:
+        # AdMob（AdMobでアプリと広告ユニットを作ったら記入。空のままなら広告なしでビルドされる）
+        ADMOB_APP_ID_ANDROID: ""   # 例 ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy
+        ADMOB_BANNER_ANDROID: ""   # 画面下の帯広告 ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz
+        ADMOB_RECT_ANDROID: ""     # 物件詳細の広告 ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz
     triggering:
       events: [tag]
       tag_patterns:
@@ -77,7 +82,10 @@ workflows:
       - name: テスト
         script: flutter test
       - name: AAB をビルド
-        script: flutter build appbundle --release
+        script: |
+          flutter build appbundle --release \
+            --dart-define=ADMOB_BANNER_ANDROID=$ADMOB_BANNER_ANDROID \
+            --dart-define=ADMOB_RECT_ANDROID=$ADMOB_RECT_ANDROID
     artifacts:
       - build/app/outputs/bundle/release/*.aab
 

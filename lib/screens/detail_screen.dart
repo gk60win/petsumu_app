@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../ads/ad_slot.dart';
 import '../config.dart';
 import '../models/fudo.dart';
 import '../services/favorites_service.dart';
@@ -134,6 +135,7 @@ class _DetailScreenState extends State<DetailScreen> {
                     'https://www.google.com/maps/search/?api=1&query=${f.lat},${f.lng}'),
               ),
             ),
+          const InlineRectAd(),
           if (s.shuhen != null) ...[
             const _Section('周辺環境'),
             _TextCard(s.shuhen!),

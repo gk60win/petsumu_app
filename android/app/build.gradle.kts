@@ -39,6 +39,11 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // AdMob アプリID：環境変数 ADMOB_APP_ID_ANDROID（Codemagic）で本番IDを渡す。
+        // 無ければGoogleのテスト用ID（リリース版は本番の広告ユニットIDが無いと広告を出さない）
+        manifestPlaceholders["admobAppId"] =
+            System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.isNotBlank() }
+                ?: "ca-app-pub-3940256099942544~3347511713"
     }
 
     signingConfigs {
