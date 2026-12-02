@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../ads/ads_service.dart';
 import '../config.dart';
 import '../data/prefectures.dart';
 import '../models/fudo.dart';
@@ -108,12 +109,17 @@ class _SearchScreenState extends State<SearchScreen> {
                   openExternal(context, AppConfig.contactUrl);
                 case 'privacy':
                   openExternal(context, AppConfig.privacyPolicyUrl);
+                case 'ads':
+                  AdsService.instance.showPrivacyOptions();
               }
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'site', child: Text('ペトスムのサイトを開く')),
-              PopupMenuItem(value: 'contact', child: Text('お問い合わせ')),
-              PopupMenuItem(value: 'privacy', child: Text('プライバシーポリシー')),
+            itemBuilder: (_) => [
+              const PopupMenuItem(value: 'site', child: Text('ペトスムのサイトを開く')),
+              const PopupMenuItem(value: 'contact', child: Text('お問い合わせ')),
+              const PopupMenuItem(value: 'privacy', child: Text('プライバシーポリシー')),
+              // 同意が必要な地域（EEA・英国など）だけ表示
+              if (AdsService.instance.privacyOptionsRequired.value)
+                const PopupMenuItem(value: 'ads', child: Text('広告の設定')),
             ],
           ),
         ],
