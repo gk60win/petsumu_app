@@ -48,7 +48,7 @@ workflows:
   # ------------------------------------------------------------------
   # Android：Google Play 用の署名済み AAB を作る（アップロードは Play Console で手動）
   # 前提：Codemagic の Code signing identities > Android keystores に
-  #       Play のアップロード鍵を「petsumu_upload_key」という名前で登録しておく
+  #       Play のアップロード鍵（新規アプリ用）を「petsumu_upload_key_v2」という名前で登録しておく
   # 起動：git tag android-v1.1.0 && git push origin android-v1.1.0
   # ------------------------------------------------------------------
   android-release:
@@ -58,7 +58,7 @@ workflows:
     environment:
       flutter: stable
       android_signing:
-        - petsumu_upload_key
+        - petsumu_upload_key_v2
     triggering:
       events: [tag]
       tag_patterns:

@@ -2,9 +2,9 @@ name: petsumu_app
 description: ペトスム不動産 ペット可物件検索（iOS・Android共通）
 publish_to: 'none'
 
-# ビルド番号(+の後ろ)は Google Play の既存版より大きくする必要があります。
-# 7月の公開版の番号が不明なため余裕を持って 100 にしています。
-version: 1.1.0+100
+# 新規アプリ（jp.pet_sumu.app）なのでビルド番号は 1 から開始する。
+# 既存アプリ（jp.pet_sumu.petsumu_app）の番号とは無関係。
+version: 1.1.0+1
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
