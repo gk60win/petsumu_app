@@ -31,8 +31,9 @@ android {
     }
 
     defaultConfig {
-        // Google Play の「ペトスム不動産 ペット可物件検索」と同じID
-        applicationId = "jp.pet_sumu.petsumu_app"
+        // 新規アプリ用ID（組織アカウントで作り直し、2026-12-07決定）
+        // 既存アプリ jp.pet_sumu.petsumu_app とは別アプリとして公開する
+        applicationId = "jp.pet_sumu.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
