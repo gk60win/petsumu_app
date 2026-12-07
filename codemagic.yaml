@@ -56,7 +56,8 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2  # 無料枠(macOS 月500分)で動かすため
     environment:
-      flutter: stable
+      flutter: 3.50.2  # android/ の Gradle 設定はこの版のテンプレートに合わせてある
+      java: 21
       android_signing:
         - petsumu_upload_key
     triggering:
