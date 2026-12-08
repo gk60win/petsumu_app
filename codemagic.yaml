@@ -54,7 +54,8 @@ workflows:
   android-release:
     name: ペトスム Android リリース
     max_build_duration: 60
-    instance_type: linux_x2
+    # instance_type は指定しない（標準インスタンス）。linux_x2 は現在の課金プランで使えず
+    # ビルド#6が即失敗したため外した（2026-12-08）。
     environment:
       flutter: stable
       android_signing:
