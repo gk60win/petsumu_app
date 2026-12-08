@@ -86,7 +86,10 @@ workflows:
           export JAVA_HOME=$(/usr/libexec/java_home -v 21)
           java -version
           cd android
-          ./gradlew bundleRelease --stacktrace
+          # gradle-wrapper.jar は push-files がバイナリを扱えないためリポジトリに無く、
+          # ここで公式リポジトリから取得する（Gradle 8.12 用）。
+          curl -fsSL -o gradle/wrapper/gradle-wrapper.jar https://raw.githubusercontent.com/gradle/gradle/v8.12.0/gradle/wrapper/gradle-wrapper.jar
+          sh gradlew bundleRelease --stacktrace
     artifacts:
       - build/app/outputs/bundle/release/*.aab
 
