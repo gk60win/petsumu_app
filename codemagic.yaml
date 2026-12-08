@@ -83,7 +83,8 @@ workflows:
           # あわせて Flutter の依存関係バージョン検証をスキップする（ビルド#7の失敗対策、2026-12-08）。
           export JAVA_HOME=$(/usr/libexec/java_home -v 21)
           java -version
-          flutter build appbundle --release --android-skip-build-dependency-validation --stacktrace
+          # --stacktrace は Flutter CLI のオプションではないため --gradle-args 経由で Gradle に渡す（ビルド#9の失敗対策、2026-12-08）。
+          flutter build appbundle --release --android-skip-build-dependency-validation --gradle-args=--stacktrace
     artifacts:
       - build/app/outputs/bundle/release/*.aab
 
