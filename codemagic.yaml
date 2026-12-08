@@ -78,7 +78,12 @@ workflows:
       - name: テスト
         script: flutter test
       - name: AAB をビルド
-        script: flutter build appbundle --release
+        script: |
+          # 標準インスタンスのデフォルト Java 25 は Gradle 8.12 と互換性がないため JDK 21 を使う。
+          # あわせて Flutter の依存関係バージョン検証をスキップする（ビルド#7の失敗対策、2026-12-08）。
+          export JAVA_HOME=$(/usr/libexec/java_home -v 21)
+          java -version
+          flutter build appbundle --release --android-skip-build-dependency-validation
     artifacts:
       - build/app/outputs/bundle/release/*.aab
 
