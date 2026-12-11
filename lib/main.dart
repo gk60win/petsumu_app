@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'screens/favorites_screen.dart';
 import 'screens/search_screen.dart';
 import 'services/favorites_service.dart';
 import 'theme.dart';
+import 'widgets/banner_ad_widget.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // AdMob SDK の初期化（バナー広告の読み込み前に必要）。
+  await MobileAds.instance.initialize();
   await FavoritesService.instance.init();
   runApp(const PetsumuApp());
 }
@@ -38,9 +42,18 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _index,
-        children: const [SearchScreen(), FavoritesScreen()],
+      // 本文の下・ナビゲーションバーの上にバナー広告を常設する。
+      // どちらのタブでも同じ位置に表示される。
+      body: Column(
+        children: [
+          Expanded(
+            child: IndexedStack(
+              index: _index,
+              children: const [SearchScreen(), FavoritesScreen()],
+            ),
+          ),
+          const BannerAdWidget(),
+        ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,

@@ -4,10 +4,13 @@ publish_to: 'none'
 
 # 新規アプリ（jp.pet_sumu.app）なのでビルド番号は 1 から開始する。
 # 既存アプリ（jp.pet_sumu.petsumu_app）の番号とは無関係。
-version: 1.1.0+1
+# 1.2.0：広告（AdMob バナー）追加版。
+version: 1.2.0+2
 
 environment:
-  sdk: '>=3.4.0 <4.0.0'
+  # google_mobile_ads 9.x が Dart >=3.10.0 を要求するため下限を引き上げ。
+  # Flutter 3.50 同梱の Dart で満たせる。
+  sdk: '>=3.10.0 <4.0.0'
 
 dependencies:
   flutter:
@@ -16,6 +19,9 @@ dependencies:
   http: ^1.2.2
   shared_preferences: ^2.3.2
   url_launcher: ^6.3.1
+  # AdMob（バナー広告）。9.3.0 は pub.dev の最新安定版（2026-12-09公開、
+  # 要 Flutter >=3.38.1 / Dart >=3.10.0 で Flutter 3.50 と互換）。
+  google_mobile_ads: ^9.3.0
 
 dev_dependencies:
   flutter_test:
