@@ -62,6 +62,14 @@ android {
                 signingConfigs.getByName("debug")
         }
     }
+
+    // リリースビルド時の Lint Vital を無効化する。
+    // google_mobile_ads の依存 webview_flutter_android に対する
+    // lintVitalAnalyzeRelease が Lint 本体の不具合（NoSuchMethodError）で
+    // クラッシュし、AAB生成が失敗するため（Codemagic ビルド#14で発生）。
+    lint {
+        checkReleaseBuilds = false
+    }
 }
 
 flutter {
