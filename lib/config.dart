@@ -11,4 +11,8 @@ class AppConfig {
   static String webInquiryUrl(int fudoId) => '$siteUrl/contact/?post_id=$fudoId';
 
   static const perPage = 20;
+
+  /// AdMob バナー広告ユニットID（Android用）。
+  /// AdMob「ペトスム不動産」アプリの「メインバナー」ユニット（2026-12-11に実IDへ差し替え済み）。
+  static const admobBannerUnitId = 'ca-app-pub-4607807373405820/7116952543';
 }
