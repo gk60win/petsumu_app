@@ -11,9 +11,14 @@ import 'widgets/banner_ad_widget.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // AdMob SDK の初期化（バナー広告の読み込み前に必要）。
-  await MobileAds.instance.initialize();
-  await FavoritesService.instance.init();
+  // 初期化で失敗してもアプリ自体は起動する（起動時クラッシュ防止）。
+  try {
+    // AdMob SDK の初期化（バナー広告の読み込み前に必要）。
+    await MobileAds.instance.initialize();
+  } catch (_) {}
+  try {
+    await FavoritesService.instance.init();
+  } catch (_) {}
   runApp(const PetsumuApp());
 }
 
