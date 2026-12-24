@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../config.dart';
 import '../models/fudo.dart';
@@ -48,6 +49,8 @@ class _DetailScreenState extends State<DetailScreen> {
       ('種別', s.shubetsu),
       (f.isRent ? '賃料' : '価格', s.priceLabel),
       if (f.isRent) ('共益費', s.kyoekihi == null ? null : formatYen(s.kyoekihi!)),
+      if (f.isRent && s.price != null)
+        ('月額合計', formatYen(s.price! + (s.kyoekihi ?? 0))),
       if (f.isRent) ('敷金', FudoSpec.monthsOrYen(s.shikikin)),
       if (f.isRent) ('礼金', FudoSpec.monthsOrYen(s.reikin)),
       ('間取り', s.madori),
@@ -80,6 +83,18 @@ class _DetailScreenState extends State<DetailScreen> {
               );
             },
           ),
+          if (f.link.isNotEmpty)
+            IconButton(
+              tooltip: '物件リンクをコピー',
+              icon: const Icon(Icons.link),
+              onPressed: () async {
+                await Clipboard.setData(ClipboardData(text: f.link));
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('物件リンクをコピーしました')));
+                }
+              },
+            ),
           if (f.link.isNotEmpty)
             IconButton(
               tooltip: 'サイトで見る',
