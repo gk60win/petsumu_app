@@ -6,7 +6,7 @@ publish_to: 'none'
 # 既存アプリ（jp.pet_sumu.petsumu_app）の番号とは無関係。
 # 1.2.0：広告（AdMob バナー）追加版。
 # 1.3.0：地図検索・マガジンタブ・月額合計表示。
-version: 1.3.0+3
+version: 1.3.0+4
 
 environment:
   # google_mobile_ads 9.x が Dart >=3.10.0 を要求するため下限を引き上げ。
