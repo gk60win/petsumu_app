@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'screens/favorites_screen.dart';
+import 'screens/magazine_screen.dart';
+import 'screens/map_screen.dart';
 import 'screens/search_screen.dart';
 import 'services/favorites_service.dart';
 import 'theme.dart';
@@ -49,7 +51,12 @@ class _HomeShellState extends State<HomeShell> {
           Expanded(
             child: IndexedStack(
               index: _index,
-              children: const [SearchScreen(), FavoritesScreen()],
+              children: const [
+              SearchScreen(),
+              MapScreen(),
+              MagazineScreen(),
+              FavoritesScreen(),
+            ],
             ),
           ),
           const BannerAdWidget(),
@@ -60,6 +67,9 @@ class _HomeShellState extends State<HomeShell> {
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.search), label: 'さがす'),
+          NavigationDestination(icon: Icon(Icons.map_outlined), label: '地図'),
+          NavigationDestination(
+              icon: Icon(Icons.menu_book_outlined), label: 'マガジン'),
           NavigationDestination(
               icon: Icon(Icons.favorite_border),
               selectedIcon: Icon(Icons.favorite),

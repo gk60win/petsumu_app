@@ -55,6 +55,21 @@ class FudoApi {
         .toList();
   }
 
+  /// 地図検索用。座標のある物件を新しい順に取得する（1ページ最大50件）。
+  Future<List<Fudo>> listGeo({int page = 1}) async {
+    final uri = Uri.parse('${AppConfig.apiBase}/fudo').replace(
+        queryParameters: {'has_geo': 'true', 'per_page': '50', 'page': '$page'});
+    final res = await _get(uri);
+    if (res.statusCode == 400 && page > 1) return const [];
+    _check(res);
+    final body = jsonDecode(utf8.decode(res.bodyBytes));
+    if (body is! List) throw ApiException('物件データの形式が想定と違います');
+    return body
+        .whereType<Map>()
+        .map((e) => Fudo.fromJson(Map<String, dynamic>.from(e)))
+        .toList();
+  }
+
   Future<Fudo> detail(int id) async {
     final res = await _get(Uri.parse('${AppConfig.apiBase}/fudo/$id'));
     _check(res);
