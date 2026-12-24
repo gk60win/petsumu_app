@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 /// アプリ全体の設定値。サイト側の変更に合わせてここだけ直せば済むようにしています。
 class AppConfig {
   static const siteUrl = 'https://pet-sumu.jp';
@@ -12,7 +14,10 @@ class AppConfig {
 
   static const perPage = 20;
 
-  /// AdMob バナー広告ユニットID（Android用）。
-  /// AdMob「ペトスム不動産」アプリの「メインバナー」ユニット（2026-12-11に実IDへ差し替え済み）。
-  static const admobBannerUnitId = 'ca-app-pub-4607807373405820/7116952543';
+  /// AdMob バナー広告ユニットID（プラットフォーム別）。
+  /// Android: AdMob「ペトスム不動産」(Android) の「メインバナー」。
+  /// iOS: AdMob「ペトスム不動産」(iOS、2026-12-24追加) の「メインバナー」。
+  static String get admobBannerUnitId => Platform.isIOS
+      ? 'ca-app-pub-4607807373405820/7950225202'
+      : 'ca-app-pub-4607807373405820/7116952543';
 }
